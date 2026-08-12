@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>Ujian yang Tidak Kamu Pilih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Ambient background layer: orbs + glow, purely decorative -->
+<div class="ambient" aria-hidden="true">
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+  <div class="orb orb--3"></div>
+  <div class="noise"></div>
+</div>
+
+<div id="app" class="app">
+
+  <!-- ============ HALAMAN AWAL ============ -->
+  <section id="screen-start" class="screen screen--active">
+    <div class="card card--glass card--intro fade-in">
+      <div class="intro-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="eyebrow">Refleksi Diri &middot; Kelas XII</p>
+      <h1 class="title">Ujian yang<br />Tidak Kamu Pilih</h1>
+      <p class="subtitle">
+        Setiap orang ingin hidup sesuai rencana.<br />
+        Tidak semua orang siap menerima ujian yang tidak mereka pilih.
+      </p>
+
+      <form id="form-start" class="form-start">
+        <label class="field">
+          <span class="field-label">Nama</span>
+          <input type="text" id="input-nama" required autocomplete="off" placeholder="Nama lengkap" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Kelas</span>
+            <input type="text" id="input-kelas" required autocomplete="off" placeholder="XII IPA 1" />
+          </label>
+          <label class="field">
+            <span class="field-label">No. Absen</span>
+            <input type="text" id="input-absen" required autocomplete="off" placeholder="12" inputmode="numeric" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">
+          <span>Mulai Perjalanan</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <p class="disclaimer">Tidak ada jawaban benar atau salah. Jawablah sejujur mungkin, sesuai dirimu yang sebenarnya.</p>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN SITUASI ============ -->
+  <section id="screen-situation" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="situation-counter" class="situation-counter">Situasi 1 / 20</p>
+    </div>
+
+    <div class="card card--glass card--situation fade-in" id="card-situation">
+      <p id="situation-title" class="situation-title"></p>
+      <div id="situation-narrative" class="situation-narrative"></div>
+      <p class="situation-prompt">Apa yang paling mungkin kamu lakukan?</p>
+      <div id="choice-list" class="choice-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN REFLEKSI ANTARA (setiap 5 soal) ============ -->
+  <section id="screen-interlude" class="screen">
+    <div class="card card--glass card--interlude fade-in">
+      <div class="interlude-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <p class="eyebrow">Jeda Sejenak</p>
+      <p id="interlude-text" class="interlude-text"></p>
+      <button id="btn-continue" class="btn btn--primary btn--full">
+        <span>Lanjutkan</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN CERMIN DIRI ============ -->
+  <section id="screen-mirror" class="screen">
+    <div class="card card--glass card--mirror fade-in">
+      <p class="eyebrow">Cermin Diri</p>
+      <h2 class="report-title">Laporan Refleksimu</h2>
+      <div id="mirror-text" class="mirror-text"></div>
+      <button id="btn-to-ending" class="btn btn--primary btn--full">
+        <span>Lihat Hasil Perjalanan</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN ENDING ============ -->
+  <section id="screen-ending" class="screen">
+    <div class="card card--glass card--ending fade-in">
+      <div class="ending-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg>
+        <span>Hasil Perjalananmu</span>
+      </div>
+      <h2 id="ending-title" class="ending-title"></h2>
+      <p id="ending-description" class="ending-description"></p>
+      <button id="btn-to-reflection" class="btn btn--primary btn--full">
+        <span>Lanjut ke Refleksi Akhir</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN REFLEKSI WAJIB ============ -->
+  <section id="screen-reflection" class="screen">
+    <div class="card card--glass card--reflection fade-in">
+      <p class="eyebrow">Refleksi Akhir</p>
+
+      <label class="field">
+        <span class="field-label">Dari semua keputusan yang kamu ambil, keputusan mana yang paling ingin kamu ubah?</span>
+        <textarea id="reflection-1" rows="4" required placeholder="Tulis jawabanmu di sini..."></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Pelajaran terbesar apa yang kamu dapatkan dari perjalanan ini?</span>
+        <textarea id="reflection-2" rows="4" required placeholder="Tulis jawabanmu di sini..."></textarea>
+      </label>
+
+      <button id="btn-submit" class="btn btn--primary btn--full">
+        <span>Selesai &amp; Kirim</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN SELESAI ============ -->
+  <section id="screen-done" class="screen">
+    <div class="card card--glass card--done fade-in">
+      <div class="done-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="eyebrow">Terima Kasih</p>
+      <h2 class="title title--small">Perjalananmu Tersimpan</h2>
+      <p class="subtitle">
+        Tidak semua ujian bisa kita pilih. Tapi bagaimana kita meresponsnya, itu selalu menjadi pilihan kita.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
